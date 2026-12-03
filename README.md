@@ -2,7 +2,6 @@
   <img src="./assets/hero.svg" alt="fadhlanel" width="100%"/>
 </div>
 
-<p align="center"><code>building quietly - black on white</code></p>
 
 <p align="center">
   <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20REPOSITORIES-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All repositories"/></a>
