@@ -78,3 +78,10 @@ Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
 <p align="center">
   <sub>ditulis dengan tenang · dikerjakan dengan teliti</sub>
 </p>
+
+## Kontak
+
+<p align="center">
+  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/badge/GitHub-000000?style=flat-square&logo=github&logoColor=ffffff" height="22"/></a>
+  <a href="mailto:fadhlanelnuha@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=flat-square&logo=gmail&logoColor=ffffff" height="22"/></a>
+</p>
