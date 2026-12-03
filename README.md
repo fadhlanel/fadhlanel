@@ -63,7 +63,7 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 
 <p align="center">
   <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/badge/GITHUB-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="GitHub"/></a>
-  <a href="mailto:fadhlanelnuha@gmail.com"><img src="https://img.shields.io/badge/EMAIL-111111?style=for-the-badge&logo=gmail&logoColor=ffffff" alt="Email"/></a>
+  <a href="elfauzifadhlan@gmail.com"><img src="https://img.shields.io/badge/EMAIL-111111?style=for-the-badge&logo=gmail&logoColor=ffffff" alt="Email"/></a>
   <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20PROJECTS-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All projects"/></a>
 </p>
 
