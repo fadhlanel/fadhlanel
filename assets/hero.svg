@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="fadhlanel — Backend & Mobile Developer">
+  <rect width="900" height="200" fill="#ffffff"/>
+  <g stroke="#111111" fill="none" stroke-linecap="round">
+    <path d="M0 142 C70 142 120 96 180 112 C240 128 320 138 430 136 C560 134 700 138 900 108" stroke-width="1.1"/>
+    <path d="M180 112 c-14 -20 -6 -44 16 -46 c20 -2 34 12 32 30 c-2 16 -16 26 -30 22" stroke-width="1"/>
+    <path d="M210 122 c18 -10 34 -6 46 4" stroke-width="0.9"/>
+    <path d="M430 136 c22 -14 44 -12 58 0" stroke-width="0.9"/>
+    <path d="M300 130 l6 -10 M340 132 l5 -9 M520 134 l6 -10 M600 134 l5 -9" stroke-width="0.8"/>
+  </g>
+  <g fill="#111111" font-family="Georgia, 'Playfair Display', serif">
+    <text x="40" y="64" font-size="42" letter-spacing="1">fadhlanel</text>
+    <text x="42" y="90" font-size="13" letter-spacing="5" fill="#6b6b6b" font-family="ui-monospace, monospace">BACKEND · MOBILE · AUTOMATION</text>
+  </g>
+  <g stroke="#d8d8d8" stroke-width="1">
+    <line x1="40" y1="106" x2="180" y2="106"/>
+  </g>
+</svg>
