@@ -22,7 +22,7 @@ I care about software that stays useful: clean APIs, consistent data, and interf
   <img src="https://skillicons.dev/icons?i=laravel,php,mysql,flutter,dart,nodejs,js,java,git,linux&theme=light" alt="Laravel, PHP, MySQL, Flutter, Dart, Node.js, JavaScript, Java, Git, Linux"/>
 </p>
 
-## Proyek pilihan
+## Featured projects
 
 <p align="center">
   <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-sipustaka.svg" alt="SIPUSTAKA" width="49%"/></a>
