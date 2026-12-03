@@ -7,14 +7,14 @@
   <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/SIPUSTAKA-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="SIPUSTAKA"/></a>
 </p>
 
-## Tentang saya
+## About me
 
-Saya **el** — pelajar SMK yang membangun backend, aplikasi mobile, dan otomasi.
-Saya menyukai produk yang jelas: API rapi, data konsisten, serta UI sederhana.
+I am **el**, a vocational high-school student building backend systems, mobile apps, and automation tools.
+I care about software that stays useful: clean APIs, consistent data, and interfaces that stay out of the way.
 
-- Fokus: **Laravel · Flutter · Node.js**
-- Sedang membangun: **SIPUSTAKA**, sistem perpustakaan sekolah
-- Prinsip: kode sedikit, jelas, mudah dirawat
+- Building with: **Laravel · Flutter · Node.js**
+- Currently working on: **SIPUSTAKA**, a school library system
+- Belief: small, clear, maintainable code wins
 
 ## Tech stack
 
@@ -39,15 +39,13 @@ Saya menyukai produk yang jelas: API rapi, data konsisten, serta UI sederhana.
   <a href="https://github.com/fadhlanel/web-aplikasi-barang-hilang"><img src="https://img.shields.io/badge/LOST%20%26%20FOUND-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="Lost and found application"/></a>
 </p>
 
-## Aktivitas GitHub
+## GitHub activity
 
 <p align="center">
-  <a href="https://github.com/fadhlanel?tab=stars"><img src="https://img.shields.io/github/stars/fadhlanel?style=for-the-badge&label=STARS&color=111111&labelColor=ffffff" alt="GitHub stars"/></a>
-  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/github/followers/fadhlanel?style=for-the-badge&label=FOLLOWERS&color=111111&labelColor=ffffff" alt="GitHub followers"/></a>
-  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/github/created-at/fadhlanel/fadhlanel?style=for-the-badge&label=PROFILE%20REPO&color=111111&labelColor=ffffff" alt="Profile repository"/></a>
+  <img src="./assets/activity.svg" alt="GitHub activity: 9 public repositories, 1 star, 0 followers" width="100%"/>
 </p>
 
-## Hubungi
+## Contact
 
 <p align="center">
   <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/badge/GITHUB-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="GitHub"/></a>
@@ -55,4 +53,4 @@ Saya menyukai produk yang jelas: API rapi, data konsisten, serta UI sederhana.
   <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20PROJECTS-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All projects"/></a>
 </p>
 
-<p align="center"><sub>ditulis dengan tenang · dikerjakan dengan teliti</sub></p>
+<p align="center"><sub>built quietly · made carefully</sub></p>
