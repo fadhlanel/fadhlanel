@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="24" viewBox="0 0 900 24" role="img" aria-label="">
-  <line x1="0" y1="12" x2="410" y2="12" stroke="#d8d8d8" stroke-width="1"/>
-  <line x1="490" y1="12" x2="900" y2="12" stroke="#d8d8d8" stroke-width="1"/>
-  <g stroke="#111111" fill="none" stroke-width="1">
-    <path d="M450 12 c-8 -10 0 -18 8 -14 c8 4 8 14 0 16 c-8 2 -14 -4 -12 -10"/>
-  </g>
-</svg>

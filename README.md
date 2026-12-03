@@ -11,11 +11,7 @@
   <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/SIPUSTAKA-000000?style=flat-square&logo=laravel&logoColor=ffffff" height="22"/></a>
 </p>
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="" width="100%"/>
-</div>
-
-### Tentang
+## Tentang
 
 Saya **el** — pelajar SMK yang menulis backend, aplikasi mobile, dan bot otomasi.
 Fokus pada sistem yang jelas: REST API rapi, data yang konsisten, dan UI yang tidak berisik.
@@ -24,11 +20,7 @@ Fokus pada sistem yang jelas: REST API rapi, data yang konsisten, dan UI yang ti
 - Sedang membangun: **SIPUSTAKA** — sistem perpustakaan sekolah
 - Prinsip: kode sedikit, jelas, dan bisa dirawat
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="" width="100%"/>
-</div>
-
-### Keahlian
+## Keahlian
 
 <p align="left">
   <img src="https://img.shields.io/badge/Laravel-000000?style=flat-square&logo=laravel&logoColor=ffffff" height="22"/>
@@ -43,11 +35,7 @@ Fokus pada sistem yang jelas: REST API rapi, data yang konsisten, dan UI yang ti
   <img src="https://img.shields.io/badge/Linux-000000?style=flat-square&logo=linux&logoColor=ffffff" height="22"/>
 </p>
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="" width="100%"/>
-</div>
-
-### Proyek
+## Proyek
 
 <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/rest&#8209;api&#8209;perpustakaan-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
 <a href="https://github.com/fadhlanel/aplikasi-perpustakaan-mobile"><img src="https://img.shields.io/badge/aplikasi&#8209;perpustakaan&#8209;mobile-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
@@ -67,11 +55,7 @@ Bot WhatsApp multi-device: moderasi grup, pengunduh media, stiker, dan AI.
 Plugin utilitas Minecraft dengan restart terjadwal dan pemulihan item.
 Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
 
-<div align="center">
-  <img src="./assets/divider.svg" alt="" width="100%"/>
-</div>
-
-### Statistik
+## Statistik
 
 <div align="center">
   <picture>
@@ -89,10 +73,6 @@ Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
     <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=fadhlanel&hide_border=true&background=000000&stroke=333333&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=bfbfbf&dates=8a8a8a&currStreakNum=ffffff&sideNums=ffffff"/>
     <img src="https://streak-stats.demolab.com?user=fadhlanel&hide_border=true&background=ffffff&stroke=d8d8d8&ring=000000&fire=000000&currStreakLabel=000000&sideLabels=444444&dates=8a8a8a&currStreakNum=000000&sideNums=000000" alt="streak" height="150"/>
   </picture>
-</div>
-
-<div align="center">
-  <img src="./assets/divider.svg" alt="" width="100%"/>
 </div>
 
 <p align="center">
