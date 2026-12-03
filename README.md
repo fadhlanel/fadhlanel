@@ -3,74 +3,56 @@
 </div>
 
 <p align="center">
-  <code>membangun perangkat lunak yang tenang · hitam di atas putih</code>
+  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20REPOSITORIES-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All repositories"/></a>
+  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/SIPUSTAKA-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="SIPUSTAKA"/></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORI-000000?style=flat-square&logo=github&logoColor=ffffff" height="22"/></a>
-  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/SIPUSTAKA-000000?style=flat-square&logo=laravel&logoColor=ffffff" height="22"/></a>
-</p>
+## Tentang saya
 
-## Tentang
-
-Saya **el** — pelajar SMK yang menulis backend, aplikasi mobile, dan bot otomasi.
-Fokus pada sistem yang jelas: REST API rapi, data yang konsisten, dan UI yang tidak berisik.
+Saya **el** — pelajar SMK yang membangun backend, aplikasi mobile, dan otomasi.
+Saya menyukai produk yang jelas: API rapi, data konsisten, serta UI sederhana.
 
 - Fokus: **Laravel · Flutter · Node.js**
-- Sedang membangun: **SIPUSTAKA** — sistem perpustakaan sekolah
-- Prinsip: kode sedikit, jelas, dan bisa dirawat
+- Sedang membangun: **SIPUSTAKA**, sistem perpustakaan sekolah
+- Prinsip: kode sedikit, jelas, mudah dirawat
 
-## Keahlian
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Laravel-000000?style=flat-square&logo=laravel&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/PHP-000000?style=flat-square&logo=php&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/MySQL-000000?style=flat-square&logo=mysql&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Flutter-000000?style=flat-square&logo=flutter&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Dart-000000?style=flat-square&logo=dart&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Node.js-000000?style=flat-square&logo=nodedotjs&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Java-000000?style=flat-square&logo=openjdk&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Git-000000?style=flat-square&logo=git&logoColor=ffffff" height="22"/>
-  <img src="https://img.shields.io/badge/Linux-000000?style=flat-square&logo=linux&logoColor=ffffff" height="22"/>
-</p>
-
-## Proyek
-
-<a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/rest&#8209;api&#8209;perpustakaan-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-<a href="https://github.com/fadhlanel/aplikasi-perpustakaan-mobile"><img src="https://img.shields.io/badge/aplikasi&#8209;perpustakaan&#8209;mobile-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-
-REST API perpustakaan sekolah di Laravel — CRUD master, sirkulasi, pencarian, pagination, validasi.
-Aplikasi Android pendamping dengan Flutter, Clean Architecture, dan Provider.
-
-<a href="https://github.com/fadhlanel/noelle-bot-discord"><img src="https://img.shields.io/badge/noelle&#8209;bot&#8209;discord-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-<a href="https://github.com/fadhlanel/arcanis-bot"><img src="https://img.shields.io/badge/arcanis&#8209;bot-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-
-Bot Discord verifikasi berbasis OCR untuk TikTok dan YouTube.
-Bot WhatsApp multi-device: moderasi grup, pengunduh media, stiker, dan AI.
-
-<a href="https://github.com/fadhlanel/Still-Thinking-of-a-Name"><img src="https://img.shields.io/badge/Still&#8209;Thinking&#8209;of&#8209;a&#8209;Name-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-<a href="https://github.com/fadhlanel/web-aplikasi-barang-hilang"><img src="https://img.shields.io/badge/web&#8209;aplikasi&#8209;barang&#8209;hilang-000000?style=flat-square&logoColor=ffffff" height="24"/></a>
-
-Plugin utilitas Minecraft dengan restart terjadwal dan pemulihan item.
-Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
-
-## Aktivitas
+## Tech stack
 
 <p align="center">
-  <a href="https://github.com/fadhlanel?tab=stars"><img src="https://img.shields.io/github/stars/fadhlanel?style=flat-square&label=stars&color=000000&labelColor=ffffff" alt="stars"/></a>
-  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/github/followers/fadhlanel?style=flat-square&label=followers&color=000000&labelColor=ffffff" alt="followers"/></a>
+  <img src="https://skillicons.dev/icons?i=laravel,php,mysql,flutter,dart,nodejs,js,java,git,linux&theme=light" alt="Laravel, PHP, MySQL, Flutter, Dart, Node.js, JavaScript, Java, Git, Linux"/>
 </p>
 
-Statistik menggunakan badge GitHub yang ringan — tanpa layanan chart pihak ketiga yang mudah gagal dimuat.
+## Proyek pilihan
 
 <p align="center">
-  <sub>ditulis dengan tenang · dikerjakan dengan teliti</sub>
+  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-sipustaka.svg" alt="SIPUSTAKA" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/aplikasi-perpustakaan-mobile"><img src="./assets/project-sipustaka.svg" alt="Aplikasi perpustakaan mobile" width="49%"/></a>
 </p>
-
-## Kontak
 
 <p align="center">
-  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/badge/GitHub-000000?style=flat-square&logo=github&logoColor=ffffff" height="22"/></a>
-  <a href="mailto:fadhlanelnuha@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=flat-square&logo=gmail&logoColor=ffffff" height="22"/></a>
+  <a href="https://github.com/fadhlanel/noelle-bot-discord"><img src="./assets/project-bots.svg" alt="Noelle Discord bot" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/arcanis-bot"><img src="./assets/project-bots.svg" alt="Arcanis WhatsApp bot" width="49%"/></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/fadhlanel/Still-Thinking-of-a-Name"><img src="https://img.shields.io/badge/Still--Thinking--of--a--Name-111111?style=for-the-badge&logo=java&logoColor=ffffff" alt="Minecraft utility plugin"/></a>
+  <a href="https://github.com/fadhlanel/web-aplikasi-barang-hilang"><img src="https://img.shields.io/badge/LOST%20%26%20FOUND-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="Lost and found application"/></a>
+</p>
+
+## Aktivitas GitHub
+
+<p align="center">
+  <a href="https://github.com/fadhlanel?tab=stars"><img src="https://img.shields.io/github/stars/fadhlanel?style=for-the-badge&label=STARS&color=111111&labelColor=ffffff" alt="GitHub stars"/></a>
+  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/github/followers/fadhlanel?style=for-the-badge&label=FOLLOWERS&color=111111&labelColor=ffffff" alt="GitHub followers"/></a>
+  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/github/created-at/fadhlanel/fadhlanel?style=for-the-badge&label=PROFILE%20REPO&color=111111&labelColor=ffffff" alt="Profile repository"/></a>
+</p>
+
+## Hubungi
+
+<p align="center">
+  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/badge/GITHUB-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="GitHub"/></a>
+  <a href="mailto:fadhlanelnuha@gmail.com"><img src="https://img.shields.io/badge/EMAIL-111111?style=for-the-badge&logo=gmail&logoColor=ffffff" alt="Email"/></a>
+  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20PROJECTS-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All projects"/></a>
+</p>
+
+<p align="center"><sub>ditulis dengan tenang · dikerjakan dengan teliti</sub></p>
