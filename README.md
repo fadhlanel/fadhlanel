@@ -2,6 +2,8 @@
   <img src="./assets/hero.svg" alt="fadhlanel" width="100%"/>
 </div>
 
+<p align="center"><code>building quietly - black on white</code></p>
+
 <p align="center">
   <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/badge/ALL%20REPOSITORIES-111111?style=for-the-badge&logo=github&logoColor=ffffff" alt="All repositories"/></a>
   <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://img.shields.io/badge/SIPUSTAKA-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="SIPUSTAKA"/></a>
@@ -18,8 +20,10 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 
 ## Tech stack
 
+<p align="center"><code>the tools behind the things I build</code></p>
+
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=laravel,php,mysql,flutter,dart,nodejs,js,java,git,linux&theme=light" alt="Laravel, PHP, MySQL, Flutter, Dart, Node.js, JavaScript, Java, Git, Linux"/>
+  <img src="./assets/tech-stack.svg" alt="Tech stack: Python, JavaScript, TypeScript, Node.js, Kotlin, Dart, Flutter, Git, GitHub Actions, CLI" width="100%"/>
 </p>
 
 ## Featured projects
