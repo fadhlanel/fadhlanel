@@ -58,7 +58,6 @@ Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
 ## Aktivitas
 
 <p align="center">
-  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/github/public-repositories/fadhlanel?style=flat-square&label=public%20repositories&color=000000&labelColor=ffffff" alt="public repositories"/></a>
   <a href="https://github.com/fadhlanel?tab=stars"><img src="https://img.shields.io/github/stars/fadhlanel?style=flat-square&label=stars&color=000000&labelColor=ffffff" alt="stars"/></a>
   <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/github/followers/fadhlanel?style=flat-square&label=followers&color=000000&labelColor=ffffff" alt="followers"/></a>
 </p>
