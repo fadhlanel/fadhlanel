@@ -55,25 +55,15 @@ Bot WhatsApp multi-device: moderasi grup, pengunduh media, stiker, dan AI.
 Plugin utilitas Minecraft dengan restart terjadwal dan pemulihan item.
 Aplikasi lost-and-found berbasis PHP murni — proyek pertama.
 
-## Statistik
+## Aktivitas
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=fadhlanel&show_icons=true&hide_border=true&bg_color=000000&title_color=ffffff&text_color=bfbfbf&icon_color=ffffff&include_all_commits=true&count_private=true"/>
-    <img src="https://github-readme-stats.vercel.app/api?username=fadhlanel&show_icons=true&hide_border=true&bg_color=ffffff&title_color=000000&text_color=444444&icon_color=000000&include_all_commits=true&count_private=true" alt="statistik" height="160"/>
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=fadhlanel&layout=compact&hide_border=true&bg_color=000000&title_color=ffffff&text_color=bfbfbf&langs_count=6"/>
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=fadhlanel&layout=compact&hide_border=true&bg_color=ffffff&title_color=000000&text_color=444444&langs_count=6" alt="bahasa" height="160"/>
-  </picture>
-</div>
+<p align="center">
+  <a href="https://github.com/fadhlanel?tab=repositories"><img src="https://img.shields.io/github/public-repositories/fadhlanel?style=flat-square&label=public%20repositories&color=000000&labelColor=ffffff" alt="public repositories"/></a>
+  <a href="https://github.com/fadhlanel?tab=stars"><img src="https://img.shields.io/github/stars/fadhlanel?style=flat-square&label=stars&color=000000&labelColor=ffffff" alt="stars"/></a>
+  <a href="https://github.com/fadhlanel"><img src="https://img.shields.io/github/followers/fadhlanel?style=flat-square&label=followers&color=000000&labelColor=ffffff" alt="followers"/></a>
+</p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=fadhlanel&hide_border=true&background=000000&stroke=333333&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=bfbfbf&dates=8a8a8a&currStreakNum=ffffff&sideNums=ffffff"/>
-    <img src="https://streak-stats.demolab.com?user=fadhlanel&hide_border=true&background=ffffff&stroke=d8d8d8&ring=000000&fire=000000&currStreakLabel=000000&sideLabels=444444&dates=8a8a8a&currStreakNum=000000&sideNums=000000" alt="streak" height="150"/>
-  </picture>
-</div>
+Statistik menggunakan badge GitHub yang ringan — tanpa layanan chart pihak ketiga yang mudah gagal dimuat.
 
 <p align="center">
   <sub>ditulis dengan tenang · dikerjakan dengan teliti</sub>
