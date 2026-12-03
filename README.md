@@ -23,7 +23,18 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 <p align="center"><code>the tools behind the things I build</code></p>
 
 <p align="center">
-  <img src="./assets/tech-stack.svg" alt="Tech stack: Python, JavaScript, TypeScript, Node.js, Kotlin, Dart, Flutter, Git, GitHub Actions, CLI" width="100%"/>
+  <img src="https://img.shields.io/badge/Laravel-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="Laravel"/>
+  <img src="https://img.shields.io/badge/PHP-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="PHP"/>
+  <img src="https://img.shields.io/badge/MySQL-111111?style=for-the-badge&logo=mysql&logoColor=ffffff" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Flutter-111111?style=for-the-badge&logo=flutter&logoColor=ffffff" alt="Flutter"/>
+  <img src="https://img.shields.io/badge/Dart-111111?style=for-the-badge&logo=dart&logoColor=ffffff" alt="Dart"/>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-111111?style=for-the-badge&logo=nodedotjs&logoColor=ffffff" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/JavaScript-111111?style=for-the-badge&logo=javascript&logoColor=ffffff" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Java-111111?style=for-the-badge&logo=openjdk&logoColor=ffffff" alt="Java"/>
+  <img src="https://img.shields.io/badge/Git-111111?style=for-the-badge&logo=git&logoColor=ffffff" alt="Git"/>
+  <img src="https://img.shields.io/badge/Linux-111111?style=for-the-badge&logo=linux&logoColor=ffffff" alt="Linux"/>
 </p>
 
 ## Featured projects
