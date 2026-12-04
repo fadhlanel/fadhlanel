@@ -12,6 +12,7 @@ import json
 import os
 import pathlib
 import re
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -216,33 +217,20 @@ def build_activity(user):
 
 
 def build_tech_stack(langs):
-    """Local pill badges: name + share, no third-party badge service."""
-    pills, x, y = [], 34.0, 78.0
-    for name, pct in langs:
-        width = 26 + len(name) * 7.2 + 44
-        if x + width > 826:
-            x, y = 34.0, y + 44
-        pills.append(
-            '  <g><rect x="%d" y="%d" width="%d" height="34" rx="17" fill="#1a1a1a" '
-            'stroke="#3d3d3d"/><text x="%d" y="%d" fill="#ffffff" font-family="Arial,'
-            'Helvetica,sans-serif" font-size="12">%s</text>'
-            '<text x="%d" y="%d" fill="#8a8a8a" font-family="Arial,Helvetica,sans-serif" '
-            'font-size="11">%.1f%%</text></g>'
-            % (round(x), round(y), round(width), round(x + 16), round(y + 22),
-               html.escape(name), round(x + width - 46), round(y + 22), pct)
-        )
-        x += width + 12
-
-    height = int(y) + 34 + 34
-    return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="%d" role="img" '
-        'aria-label="Tech stack: %s">' % (height, html.escape(", ".join(n for n, _ in langs))),
-        '  <rect width="860" height="%d" rx="14" fill="#111111"/>' % height,
-        '  <text x="34" y="42" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700">TECH STACK</text>',
-        '  <text x="34" y="64" fill="#999999" font-family="Arial,Helvetica,sans-serif" font-size="12">languages and tools that actually appear in my repositories</text>',
-        "\n".join(pills),
-        "</svg>",
-    ]) + "\n"
+    """Named icon badges with live language percentages."""
+    rows = []
+    for start in range(0, min(len(langs), 10), 5):
+        badges = []
+        for name, pct in langs[start:start + 5]:
+            logo = LOGO.get(name, "code")
+            label = urllib.parse.quote(name.replace('-', '--'))
+            message = urllib.parse.quote("%.1f%%" % pct)
+            badges.append(
+                '<img src="https://img.shields.io/badge/%s-%s-111111?style=for-the-badge&logo=%s&logoColor=ffffff" alt="%s %.1f%%"/>'
+                % (label, message, logo, html.escape(name), pct)
+            )
+        rows.append('<p align="center">%s</p>' % "  ".join(badges))
+    return "## Tech stack\n\n<p align=\"center\"><code>languages ranked by bytes across my public repositories</code></p>\n\n" + "\n".join(rows) + "\n"
 
 
 def wrap(text, limit, max_lines=2):
@@ -307,15 +295,11 @@ def build_project_cards(repos):
     return cards
 
 
-def write_readme(tech_stack, projects):
+def write_readme(tech_stack_md, projects):
     content = README.read_text()
 
-    tech_block = (
-        "## Tech stack\n\n"
-        '<p align="center"><code>languages ranked by bytes across my public repositories</code></p>\n\n'
-        '<p align="center">\n  <img src="./assets/tech-stack.svg" '
-        'alt="Tech stack by language share" width="100%"/>\n</p>\n'
-    )
+    # tech_stack_md already includes the "## Tech stack\n\n" header
+    content = re.sub(r"## Tech stack\n.*?(?=\n## )", tech_stack_md + "\n", content, flags=re.DOTALL)
 
     cards = [
         '  <a href="%s"><img src="./assets/%s" alt="%s" width="49%%"/></a>'
@@ -331,7 +315,6 @@ def write_readme(tech_stack, projects):
         + "".join(rows)
     )
 
-    content = re.sub(r"## Tech stack\n.*?(?=\n## )", tech_block + "\n", content, flags=re.DOTALL)
     content = re.sub(r"## Featured projects\n.*?(?=\n## )", project_block + "\n", content, flags=re.DOTALL)
     README.write_text(content)
 
@@ -352,7 +335,7 @@ def main():
         old.unlink()
     projects = build_project_cards(top_repos(user["repositories"]["nodes"], MAX_PROJECTS))
 
-    write_readme(langs, projects)
+    write_readme(build_tech_stack(langs), projects)
     print("synced: %d languages, %d projects" % (len(langs), len(projects)))
 
 

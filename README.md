@@ -17,9 +17,8 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 
 <p align="center"><code>languages ranked by bytes across my public repositories</code></p>
 
-<p align="center">
-  <img src="./assets/tech-stack.svg" alt="Tech stack by language share" width="100%"/>
-</p>
+<p align="center"><img src="https://img.shields.io/badge/JavaScript-40.6%25-111111?style=for-the-badge&logo=javascript&logoColor=ffffff" alt="JavaScript 40.6%"/>  <img src="https://img.shields.io/badge/Dart-18.1%25-111111?style=for-the-badge&logo=dart&logoColor=ffffff" alt="Dart 18.1%"/>  <img src="https://img.shields.io/badge/TypeScript-13.5%25-111111?style=for-the-badge&logo=typescript&logoColor=ffffff" alt="TypeScript 13.5%"/>  <img src="https://img.shields.io/badge/PHP-13.1%25-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="PHP 13.1%"/>  <img src="https://img.shields.io/badge/Blade-11.4%25-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="Blade 11.4%"/></p>
+<p align="center"><img src="https://img.shields.io/badge/Java-1.7%25-111111?style=for-the-badge&logo=openjdk&logoColor=ffffff" alt="Java 1.7%"/>  <img src="https://img.shields.io/badge/CSS-0.9%25-111111?style=for-the-badge&logo=css3&logoColor=ffffff" alt="CSS 0.9%"/>  <img src="https://img.shields.io/badge/HTML-0.4%25-111111?style=for-the-badge&logo=html5&logoColor=ffffff" alt="HTML 0.4%"/>  <img src="https://img.shields.io/badge/GLSL-0.3%25-111111?style=for-the-badge&logo=opengl&logoColor=ffffff" alt="GLSL 0.3%"/>  <img src="https://img.shields.io/badge/Dockerfile-0.1%25-111111?style=for-the-badge&logo=docker&logoColor=ffffff" alt="Dockerfile 0.1%"/></p>
 
 
 ## Featured projects
