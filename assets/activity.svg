@@ -1,21 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" role="img" aria-label="GitHub activity: 308 contributions this year, 9 public repositories, 1 star, 0 followers, current streak 1 day, longest streak 6 days, languages across repositories">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" role="img"
+ aria-label="GitHub activity: 312 contributions this year, 9 public repos, 1 star, 0 followers, current streak 1 day, longest streak 6 days, languages across repositories">
   <rect width="860" height="430" rx="14" fill="#111111"/>
   <text x="34" y="40" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" font-weight="700">GITHUB ACTIVITY</text>
   <text x="34" y="66" fill="#999999" font-family="Arial,sans-serif" font-size="12">A quiet record of things built, learned, and shared.</text>
-
   <g font-family="Arial,sans-serif">
-    <text x="34" y="112" fill="#ffffff" font-size="28" font-weight="700">308</text>
+    <text x="34" y="112" fill="#ffffff" font-size="28" font-weight="700">312</text>
     <text x="34" y="134" fill="#999999" font-size="11">CONTRIBUTIONS THIS YEAR</text>
     <text x="280" y="112" fill="#ffffff" font-size="28" font-weight="700">9</text>
     <text x="280" y="134" fill="#999999" font-size="11">PUBLIC REPOS</text>
     <text x="470" y="112" fill="#ffffff" font-size="28" font-weight="700">1</text>
-    <text x="470" y="134" fill="#999999" font-size="11">STAR</text>
+    <text x="470" y="134" fill="#999999" font-size="11">STARS</text>
     <text x="640" y="112" fill="#ffffff" font-size="28" font-weight="700">0</text>
     <text x="640" y="134" fill="#999999" font-size="11">FOLLOWERS</text>
   </g>
-
   <line x1="34" y1="158" x2="826" y2="158" stroke="#333333"/>
-
   <text x="34" y="188" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" font-weight="700">STREAK</text>
   <text x="34" y="222" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="700">1 day</text>
   <text x="34" y="243" fill="#999999" font-family="Arial,sans-serif" font-size="11">CURRENT</text>
@@ -23,25 +21,13 @@
   <text x="200" y="243" fill="#999999" font-family="Arial,sans-serif" font-size="11">LONGEST THIS YEAR</text>
   <path d="M470 232 C500 210 520 238 545 216 S590 230 616 202 S670 224 700 190 S760 210 826 174" fill="none" stroke="#777777" stroke-width="2"/>
   <circle cx="826" cy="174" r="4" fill="#ffffff"/>
-
   <line x1="34" y1="266" x2="826" y2="266" stroke="#333333"/>
-
   <text x="34" y="296" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" font-weight="700">LANGUAGES ACROSS REPOSITORIES</text>
   <rect x="34" y="312" width="792" height="10" rx="5" fill="#333333"/>
-  <rect x="34" y="312" width="322" height="10" rx="5" fill="#ffffff"/>
-  <rect x="356" y="312" width="144" height="10" fill="#c8c8c8"/>
-  <rect x="500" y="312" width="107" height="10" fill="#a0a0a0"/>
-  <rect x="607" y="312" width="104" height="10" fill="#787878"/>
-  <rect x="711" y="312" width="115" height="10" fill="#545454"/>
-
+    <rect x="34" y="312" width="321" height="10" fill="#ffffff"/>  <rect x="355" y="312" width="144" height="10" fill="#c8c8c8"/>  <rect x="499" y="312" width="107" height="10" fill="#a0a0a0"/>  <rect x="606" y="312" width="104" height="10" fill="#787878"/>  <rect x="710" y="312" width="90" height="10" fill="#545454"/>
   <g font-family="Arial,sans-serif" font-size="11">
-    <text x="34" y="346" fill="#ffffff">JavaScript 40.7%</text>
-    <text x="190" y="346" fill="#c8c8c8">Dart 18.2%</text>
-    <text x="300" y="346" fill="#a0a0a0">TypeScript 13.5%</text>
-    <text x="440" y="346" fill="#787878">PHP 13.1%</text>
-    <text x="545" y="346" fill="#545454">Blade 11.4%</text>
-    <text x="34" y="372" fill="#666666">Java 1.7% · CSS 0.9% · GLSL 0.3%</text>
+        <text x="34" y="346" fill="#ffffff">JavaScript 40.6%</text>    <text x="158" y="346" fill="#c8c8c8">Dart 18.1%</text>    <text x="268" y="346" fill="#a0a0a0">TypeScript 13.5%</text>    <text x="392" y="346" fill="#787878">PHP 13.1%</text>    <text x="502" y="346" fill="#545454">Blade 11.4%</text>
+    <text x="34" y="372" fill="#666666">Java 1.7% · CSS 0.9% · HTML 0.4% · GLSL 0.3% · Dockerfile 0.1% · Shell 0.0% · Nix 0.0% · Kotlin 0.0%</text>
   </g>
-
-  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/fadhlanel</text>
+  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/fadhlanel · 2026-12-04 01:33 UTC</text>
 </svg>
