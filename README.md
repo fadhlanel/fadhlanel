@@ -15,13 +15,26 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 
 ## Tech stack
 
-<p align="center"><code>the tools behind the things I build</code></p>
+<p align="center"><code>languages ranked by bytes across my public repositories</code></p>
 
-<p align="center"><img src="https://img.shields.io/badge/JavaScript-111111?style=for-the-badge&logo=javascript&logoColor=ffffff" alt="JavaScript"/>  <img src="https://img.shields.io/badge/Dart-111111?style=for-the-badge&logo=dart&logoColor=ffffff" alt="Dart"/>  <img src="https://img.shields.io/badge/TypeScript-111111?style=for-the-badge&logo=typescript&logoColor=ffffff" alt="TypeScript"/>  <img src="https://img.shields.io/badge/PHP-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="PHP"/>  <img src="https://img.shields.io/badge/Blade-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="Blade"/></p><p align="center"><img src="https://img.shields.io/badge/Java-111111?style=for-the-badge&logo=openjdk&logoColor=ffffff" alt="Java"/>  <img src="https://img.shields.io/badge/CSS-111111?style=for-the-badge&logo=css3&logoColor=ffffff" alt="CSS"/>  <img src="https://img.shields.io/badge/HTML-111111?style=for-the-badge&logo=html5&logoColor=ffffff" alt="HTML"/>  <img src="https://img.shields.io/badge/GLSL-111111?style=for-the-badge&logo=shadertoy&logoColor=ffffff" alt="GLSL"/>  <img src="https://img.shields.io/badge/Dockerfile-111111?style=for-the-badge&logo=dockerfile&logoColor=ffffff" alt="Dockerfile"/></p>
+<p align="center">
+  <img src="./assets/tech-stack.svg" alt="Tech stack by language share" width="100%"/>
+</p>
+
 
 ## Featured projects
 
-<p align="center"><a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="https://github-readme-stats.vercel.app/api/pin/?username=fadhlanel&repo=rest-api-perpustakaan&theme=tokyonight&show_owner=false&title_color=fff&text_color=bbb&icon_color=888&bg_color=111111" alt="rest-api-perpustakaan" width="49%"/></a></p>
+<p align="center"><code>most starred and most forked public work</code></p>
+
+<p align="center">
+  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-rest-api-perpustakaan.svg" alt="rest-api-perpustakaan" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/aplikasi-perpustakaan-mobile"><img src="./assets/project-aplikasi-perpustakaan-mobile.svg" alt="aplikasi-perpustakaan-mobile" width="49%"/></a>
+</p>
+<p align="center">
+  <a href="https://github.com/fadhlanel/arcanis-bot"><img src="./assets/project-arcanis-bot.svg" alt="arcanis-bot" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/Still-Thinking-of-a-Name"><img src="./assets/project-still-thinking-of-a-name.svg" alt="Still-Thinking-of-a-Name" width="49%"/></a>
+</p>
+
 
 ## GitHub activity
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" role="img" aria-label="rest-api-perpustakaan">
+  <rect width="400" height="120" rx="12" fill="#111111"/>
+  <rect x="0.5" y="0.5" width="399" height="119" rx="12" fill="none" stroke="#2e2e2e"/>
+  <text x="22" y="38" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700">rest-api-perpustakaan</text>
+  <text x="378" y="38" text-anchor="end" fill="#555555" font-family="monospace" font-size="12">-&gt;</text>
+  <text x="22" y="62" fill="#9a9a9a" font-family="Arial,Helvetica,sans-serif" font-size="11">REST API perpustakaan sekolah - Laravel 13 (CRUD master +</text>
+  <text x="22" y="77" fill="#9a9a9a" font-family="Arial,Helvetica,sans-serif" font-size="11">peminjaman/pengembalian, pagination, searching, validasi)</text>
+  <text x="22" y="112" fill="#6f6f6f" font-family="monospace" font-size="10">BLADE · 1 star · 0 forks</text>
+</svg>

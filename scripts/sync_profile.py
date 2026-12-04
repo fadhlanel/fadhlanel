@@ -1,43 +1,45 @@
 #!/usr/bin/env python3
-"""
-Full GitHub profile sync: fetches live data, regenerates all dynamic assets.
-Keeps: About Me (manual), Hero banner (manual), Contact (manual).
-Updates: Activity panel, Tech stack, Featured projects, Stats badges.
+"""Sync GitHub profile: fetch live data, regenerate every dynamic asset locally.
+
+Static/hand-written (never touched): hero.svg, About me, Contact.
+Dynamic (rewritten each run):     activity.svg, tech-stack.svg, project-*.svg, README.md
+
+Stdlib only. Requires GH_TOKEN or GITHUB_TOKEN with read access to public data.
 """
 
+import html
 import json
 import os
 import pathlib
+import re
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timezone
 
 LOGIN = "fadhlanel"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
+MAX_PROJECTS = 4
 
-QUERY_USER = """
+QUERY = """
 query($login:String!){
   user(login:$login){
     followers{totalCount}
-    repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC){
+    repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:UPDATED_AT,direction:DESC}){
       totalCount
       nodes{
         name
         description
         stargazerCount
         forkCount
-        primaryLanguage{name color}
-        languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}
-        updatedAt
-        homepageUrl
         url
+        primaryLanguage{name}
+        languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
       }
     }
     contributionsCollection{
       contributionCalendar{
-        totalContributions
         weeks{contributionDays{date contributionCount}}
       }
     }
@@ -45,13 +47,37 @@ query($login:String!){
 }
 """
 
+# Shields logo slugs for languages we will never render locally.
+LOGO = {
+    "JavaScript": "javascript",
+    "TypeScript": "typescript",
+    "Python": "python",
+    "PHP": "php",
+    "Dart": "dart",
+    "Kotlin": "kotlin",
+    "Java": "openjdk",
+    "CSS": "css3",
+    "HTML": "html5",
+    "Shell": "gnubash",
+    "Lua": "lua",
+    "Go": "go",
+    "Rust": "rust",
+    "C": "c",
+    "C++": "cplusplus",
+    "Blade": "laravel",
+    "GLSL": "opengl",
+    "Dockerfile": "docker",
+    "Nix": "nixos",
+    "Smali": "android",
+}
+
 
 def graphql(query, variables):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={
-            "Authorization": f"Bearer {TOKEN}",
+            "Authorization": "Bearer " + TOKEN,
             "Accept": "application/json",
             "User-Agent": LOGIN,
         },
@@ -63,237 +89,250 @@ def graphql(query, variables):
     return payload["data"]["user"]
 
 
-def plural(n, word):
-    return f"{n} {word}{'' if n == 1 else 's'}"
+def plural(count, word):
+    return "%d %s%s" % (count, word, "" if count == 1 else "s")
 
 
 def streaks(days):
-    """Return (current_streak, longest_streak) for days list."""
-    run, longest, runs = 0, 0, []
-    for d in days:
-        if d["contributionCount"]:
-            run += 1
-        else:
-            runs.append(run)
-            run = 0
-    runs.append(run)
-    longest = max(runs)
-    # current streak: from today backwards
+    """Current streak (today may be empty yet) and longest run this year."""
+    longest = run = 0
+    for day in days:
+        run = run + 1 if day["contributionCount"] else 0
+        longest = max(longest, run)
+
+    seq = list(days)
+    if seq and not seq[-1]["contributionCount"]:
+        seq = seq[:-1]
     current = 0
-    for d in reversed(days):
-        if d["contributionCount"]:
-            current += 1
-        elif current > 0:
+    for day in reversed(seq):
+        if not day["contributionCount"]:
             break
+        current += 1
     return current, longest
 
 
 def aggregate_languages(repos):
-    """Sum language bytes across all repos."""
-    total = {}
+    sizes = {}
     for repo in repos:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
-            total[name] = total.get(name, 0) + edge["size"]
-    s = sum(total.values()) or 1
-    return sorted(((n, v / s * 100) for n, v in total.items()), key=lambda x: -x[1])
+            sizes[name] = sizes.get(name, 0) + edge["size"]
+    total = sum(sizes.values()) or 1
+    ranked = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)
+    return [(name, size / total * 100) for name, size in ranked]
 
 
-def top_repos(repos, n=6):
-    """Pick top repos by stars, then recent activity."""
-    scored = []
-    for r in repos:
-        if r["stargazerCount"] == 0 and r["forkCount"] == 0:
-            continue
-        score = r["stargazerCount"] * 2 + r["forkCount"]
-        scored.append((score, r))
-    scored.sort(reverse=True)
-    return [r for _, r in scored[:n]]
+def top_repos(repos, limit):
+    """Starred/forked work first, then recent activity to fill the grid."""
+    repos = [r for r in repos if r["name"].lower() != LOGIN]  # skip the profile repo itself
+    ranked = sorted(repos, key=lambda r: (r["stargazerCount"], r["forkCount"]), reverse=True)
+    picked, seen = [], set()
+    for repo in ranked:
+        if (repo["stargazerCount"] or repo["forkCount"]) and repo["name"] not in seen:
+            seen.add(repo["name"])
+            picked.append(repo)
+    for repo in ranked:
+        if len(picked) >= limit:
+            break
+        if repo["name"] not in seen:
+            seen.add(repo["name"])
+            picked.append(repo)
+    return picked[:limit]
 
 
 def build_activity(user):
-    cal = user["contributionsCollection"]["contributionCalendar"]
-    weeks = cal["weeks"]
+    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [d for w in weeks for d in w["contributionDays"]]
-    # filter to current year
-    today = datetime.utcnow().date()
-    year = today.year
-    days = [d for d in days if d["date"].startswith(f"{year}-")]
+    year = days[-1]["date"][:4]
+    days = [d for d in days if d["date"].startswith(year + "-")]
+
     contributions = sum(d["contributionCount"] for d in days)
     current, longest = streaks(days)
-
     repos = user["repositories"]["totalCount"]
     stars = sum(r["stargazerCount"] for r in user["repositories"]["nodes"])
     followers = user["followers"]["totalCount"]
     langs = aggregate_languages(user["repositories"]["nodes"])
-    top5 = langs[:5]
-    rest = langs[5:]
 
     shades = ["#ffffff", "#c8c8c8", "#a0a0a0", "#787878", "#545454"]
-    bar = []
-    x = 34.0
-    for (_, pct), shade in zip(top5, shades):
-        w = round(792 * pct / 100)
-        bar.append(f'<rect x="{int(x)}" y="312" width="{w}" height="10" fill="{shade}"/>')
-        x += w
+    top, rest = langs[:5], langs[5:]
 
-    legend = []
-    x = 34.0
-    for (name, pct), shade in zip(top5, shades):
-        legend.append(f'<text x="{int(x)}" y="346" fill="{shade}">{name} {pct:.1f}%</text>')
-        x += max(110, 32 + len(name) * 7 + 22)
+    bars, x = [], 34.0
+    for (_, pct), shade in zip(top, shades):
+        bars.append('<rect x="%d" y="312" width="%d" height="10" fill="%s"/>'
+                    % (round(x), round(792 * pct / 100), shade))
+        x += 792 * pct / 100
 
-    tail = " · ".join(f"{n} {p:.1f}%" for n, p in rest) or "no other languages"
+    legend, x = [], 34.0
+    for (name, pct), shade in zip(top, shades):
+        legend.append('<text x="%d" y="346" fill="%s">%s %.1f%%</text>'
+                      % (round(x), shade, html.escape(name), pct))
+        x += max(118, 26 + len(name) * 7.2)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" role="img"
- aria-label="GitHub activity: {plural(contributions, "contribution")} this year, {plural(repos, "public repo")}, {plural(stars, "star")}, {plural(followers, "follower")}, current streak {plural(current, "day")}, longest streak {plural(longest, "day")}, languages across repositories">
-  <rect width="860" height="430" rx="14" fill="#111111"/>
-  <text x="34" y="40" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" font-weight="700">GITHUB ACTIVITY</text>
-  <text x="34" y="66" fill="#999999" font-family="Arial,sans-serif" font-size="12">A quiet record of things built, learned, and shared.</text>
-  <g font-family="Arial,sans-serif">
-    <text x="34" y="112" fill="#ffffff" font-size="28" font-weight="700">{contributions}</text>
-    <text x="34" y="134" fill="#999999" font-size="11">CONTRIBUTIONS THIS YEAR</text>
-    <text x="280" y="112" fill="#ffffff" font-size="28" font-weight="700">{repos}</text>
-    <text x="280" y="134" fill="#999999" font-size="11">PUBLIC REPOS</text>
-    <text x="470" y="112" fill="#ffffff" font-size="28" font-weight="700">{stars}</text>
-    <text x="470" y="134" fill="#999999" font-size="11">STARS</text>
-    <text x="640" y="112" fill="#ffffff" font-size="28" font-weight="700">{followers}</text>
-    <text x="640" y="134" fill="#999999" font-size="11">FOLLOWERS</text>
-  </g>
-  <line x1="34" y1="158" x2="826" y2="158" stroke="#333333"/>
-  <text x="34" y="188" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" font-weight="700">STREAK</text>
-  <text x="34" y="222" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="700">{current} day{"s" if current != 1 else ""}</text>
-  <text x="34" y="243" fill="#999999" font-family="Arial,sans-serif" font-size="11">CURRENT</text>
-  <text x="200" y="222" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="700">{longest} day{"s" if longest != 1 else ""}</text>
-  <text x="200" y="243" fill="#999999" font-family="Arial,sans-serif" font-size="11">LONGEST THIS YEAR</text>
-  <path d="M470 232 C500 210 520 238 545 216 S590 230 616 202 S670 224 700 190 S760 210 826 174" fill="none" stroke="#777777" stroke-width="2"/>
-  <circle cx="826" cy="174" r="4" fill="#ffffff"/>
-  <line x1="34" y1="266" x2="826" y2="266" stroke="#333333"/>
-  <text x="34" y="296" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" font-weight="700">LANGUAGES ACROSS REPOSITORIES</text>
-  <rect x="34" y="312" width="792" height="10" rx="5" fill="#333333"/>
-  {"".join(f"  {b}" for b in bar)}
-  <g font-family="Arial,sans-serif" font-size="11">
-    {"".join(f"    {t}" for t in legend)}
-    <text x="34" y="372" fill="#666666">{tail}</text>
-  </g>
-  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/{LOGIN} · {datetime.utcnow().strftime("%Y-%m-%d %H:%M")} UTC</text>
-</svg>'''
+    tail = " · ".join("%s %.1f%%" % (html.escape(n), p) for n, p in rest) or "—"
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    return "\n".join([
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" role="img" '
+        'aria-label="GitHub activity: %s this year, %s, %s, %s, current streak %s, '
+        'longest streak %s, languages across repositories">'
+        % (plural(contributions, "contribution"), plural(repos, "public repo"),
+           plural(stars, "star"), plural(followers, "follower"),
+           plural(current, "day"), plural(longest, "day")),
+        '  <rect width="860" height="430" rx="14" fill="#111111"/>',
+        '  <text x="34" y="40" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700">GITHUB ACTIVITY</text>',
+        '  <text x="34" y="66" fill="#999999" font-family="Arial,Helvetica,sans-serif" font-size="12">A quiet record of things built, learned, and shared.</text>',
+        '  <g font-family="Arial,Helvetica,sans-serif">',
+        '    <text x="34" y="112" fill="#ffffff" font-size="28" font-weight="700">%d</text>' % contributions,
+        '    <text x="34" y="134" fill="#999999" font-size="11">CONTRIBUTIONS THIS YEAR</text>',
+        '    <text x="280" y="112" fill="#ffffff" font-size="28" font-weight="700">%d</text>' % repos,
+        '    <text x="280" y="134" fill="#999999" font-size="11">PUBLIC REPOS</text>',
+        '    <text x="470" y="112" fill="#ffffff" font-size="28" font-weight="700">%d</text>' % stars,
+        '    <text x="470" y="134" fill="#999999" font-size="11">STARS</text>',
+        '    <text x="640" y="112" fill="#ffffff" font-size="28" font-weight="700">%d</text>' % followers,
+        '    <text x="640" y="134" fill="#999999" font-size="11">FOLLOWERS</text>',
+        "  </g>",
+        '  <line x1="34" y1="158" x2="826" y2="158" stroke="#333333"/>',
+        '  <text x="34" y="188" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700">STREAK</text>',
+        '  <text x="34" y="222" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700">%s</text>'
+        % plural(current, "day"),
+        '  <text x="34" y="243" fill="#999999" font-family="Arial,Helvetica,sans-serif" font-size="11">CURRENT</text>',
+        '  <text x="200" y="222" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700">%s</text>'
+        % plural(longest, "day"),
+        '  <text x="200" y="243" fill="#999999" font-family="Arial,Helvetica,sans-serif" font-size="11">LONGEST THIS YEAR</text>',
+        '  <path d="M470 232 C500 210 520 238 545 216 S590 230 616 202 S670 224 700 190 S760 210 826 174" fill="none" stroke="#777777" stroke-width="2"/>',
+        '  <circle cx="826" cy="174" r="4" fill="#ffffff"/>',
+        '  <line x1="34" y1="266" x2="826" y2="266" stroke="#333333"/>',
+        '  <text x="34" y="296" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700">LANGUAGES ACROSS REPOSITORIES</text>',
+        '  <rect x="34" y="312" width="792" height="10" rx="5" fill="#333333"/>',
+        "  " + "\n  ".join(bars),
+        '  <g font-family="Arial,Helvetica,sans-serif" font-size="11">',
+        "    " + "\n    ".join(legend),
+        '    <text x="34" y="372" fill="#666666">%s</text>' % tail,
+        "  </g>",
+        '  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/%s · %s</text>'
+        % (LOGIN, stamp),
+        "</svg>",
+    ]) + "\n"
 
 
-def build_tech_stack(user):
-    """Generate tech stack badges from aggregate languages."""
-    langs = aggregate_languages(user["repositories"]["nodes"])
-    # Map language -> badge info
-    badge_map = {
-        "JavaScript": ("JavaScript", "javascript", "#f7df1e"),
-        "TypeScript": ("TypeScript", "typescript", "#3178c6"),
-        "Python": ("Python", "python", "#3776ab"),
-        "PHP": ("PHP", "php", "#777bb4"),
-        "Dart": ("Dart", "dart", "#0175c2"),
-        "Kotlin": ("Kotlin", "kotlin", "#7f52ff"),
-        "Java": ("Java", "openjdk", "#ed8b00"),
-        "Blade": ("Blade", "laravel", "#ff2d20"),
-        "CSS": ("CSS", "css3", "#1572b6"),
-        "HTML": ("HTML", "html5", "#e34f26"),
-        "GLSL": ("GLSL", "shadertoy", "#ffffff"),
-        "Go": ("Go", "go", "#00add8"),
-        "Rust": ("Rust", "rust", "#dea584"),
-        "C": ("C", "c", "#a8b9cc"),
-        "C++": ("C++", "cplusplus", "#00599c"),
-        "Shell": ("Shell", "gnubash", "#4eaa25"),
-        "Lua": ("Lua", "lua", "#2c2d72"),
-    }
-
-    # Top 10 languages with badges
-    items = []
-    for name, pct in langs[:10]:
-        label, logo, color = badge_map.get(name, (name, name.lower(), "#555555"))
-        items.append({
-            "label": label,
-            "logo": logo,
-            "color": color,
-            "pct": pct,
-        })
-
-    # Generate two rows of 5 badges each using shields.io
-    rows = []
-    for i in range(0, len(items), 5):
-        row = items[i:i+5]
-        badges = "  ".join(
-            f'<img src="https://img.shields.io/badge/{item["label"]}-111111?style=for-the-badge&logo={item["logo"]}&logoColor=ffffff" alt="{item["label"]}"/>'
-            for item in row
+def build_tech_stack(langs):
+    """Local pill badges: name + share, no third-party badge service."""
+    pills, x, y = [], 34.0, 78.0
+    for name, pct in langs:
+        width = 26 + len(name) * 7.2 + 44
+        if x + width > 826:
+            x, y = 34.0, y + 44
+        pills.append(
+            '  <g><rect x="%d" y="%d" width="%d" height="34" rx="17" fill="#1a1a1a" '
+            'stroke="#3d3d3d"/><text x="%d" y="%d" fill="#ffffff" font-family="Arial,'
+            'Helvetica,sans-serif" font-size="12">%s</text>'
+            '<text x="%d" y="%d" fill="#8a8a8a" font-family="Arial,Helvetica,sans-serif" '
+            'font-size="11">%.1f%%</text></g>'
+            % (round(x), round(y), round(width), round(x + 16), round(y + 22),
+               html.escape(name), round(x + width - 46), round(y + 22), pct)
         )
-        rows.append(f'<p align="center">{badges}</p>')
+        x += width + 12
 
-    return f'''## Tech stack
+    height = int(y) + 34 + 34
+    return "\n".join([
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="%d" role="img" '
+        'aria-label="Tech stack: %s">' % (height, html.escape(", ".join(n for n, _ in langs))),
+        '  <rect width="860" height="%d" rx="14" fill="#111111"/>' % height,
+        '  <text x="34" y="42" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700">TECH STACK</text>',
+        '  <text x="34" y="64" fill="#999999" font-family="Arial,Helvetica,sans-serif" font-size="12">languages and tools that actually appear in my repositories</text>',
+        "\n".join(pills),
+        "</svg>",
+    ]) + "\n"
 
-<p align="center"><code>the tools behind the things I build</code></p>
 
-{"".join(rows)}'''
+def wrap(text, limit, max_lines=2):
+    """Word-wrap into at most max_lines lines of roughly `limit` glyphs."""
+    words, lines, line = text.split(), [], ""
+    for word in words:
+        candidate = (line + " " + word).strip()
+        if len(candidate) <= limit:
+            line = candidate
+        else:
+            if line:
+                lines.append(line)
+            line = word
+            if len(lines) == max_lines:
+                break
+    if line and len(lines) < max_lines:
+        lines.append(line)
+    if not lines:
+        return [text[:limit]]
+    if len(" ".join(lines)) < len(text):
+        lines[-1] = lines[-1][: limit - 1].rstrip() + "…"
+    return lines
 
 
 def build_project_cards(repos):
-    """Generate project cards for top repos."""
-    top = top_repos(repos, 6)
-    if not top:
-        return ""
-
+    """One local SVG per featured repo; returns list of (slug, repo, filename)."""
     cards = []
-    for i, repo in enumerate(top):
-        name = repo["name"]
-        desc = repo["description"] or "No description"
-        lang = repo["primaryLanguage"]["name"] if repo["primaryLanguage"] else "—"
-        color = repo["primaryLanguage"]["color"] if repo["primaryLanguage"] else "#555555"
-        stars = repo["stargazerCount"]
-        forks = repo["forkCount"]
-        url = repo["url"]
+    for repo in repos:
+        slug = re.sub(r"[^a-z0-9]+", "-", repo["name"].lower()).strip("-")
+        primary = repo["primaryLanguage"]["name"] if repo["primaryLanguage"] else "—"
+        name = repo["name"] if len(repo["name"]) <= 30 else repo["name"][:29] + "…"
+        lines = wrap(repo["description"] or "No description yet.", 62)
+        meta = "%s · %s · %s" % (
+            primary.upper(),
+            plural(repo["stargazerCount"], "star"),
+            plural(repo["forkCount"], "fork"),
+        )
 
-        # Truncate
-        desc = desc[:80] + ("…" if len(desc) > 80 else "")
-        lang = lang[:15]
+        body = [
+            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" role="img" '
+            'aria-label="%s">' % html.escape(repo["name"]),
+            '  <rect width="400" height="120" rx="12" fill="#111111"/>',
+            '  <rect x="0.5" y="0.5" width="399" height="119" rx="12" fill="none" stroke="#2e2e2e"/>',
+            '  <text x="22" y="38" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" '
+            'font-size="15" font-weight="700">%s</text>' % html.escape(name),
+            '  <text x="378" y="38" text-anchor="end" fill="#555555" '
+            'font-family="monospace" font-size="12">-&gt;</text>',
+        ]
+        for index, line in enumerate(lines):
+            body.append(
+                '  <text x="22" y="%d" fill="#9a9a9a" font-family="Arial,Helvetica,sans-serif" '
+                'font-size="11">%s</text>' % (62 + index * 15, html.escape(line))
+            )
+        body.append(
+            '  <text x="22" y="%d" fill="#6f6f6f" font-family="monospace" font-size="10">%s</text>'
+            % (112, html.escape(meta))
+        )
+        body.append("</svg>")
 
-        card = f'''<a href="{url}"><img src="https://github-readme-stats.vercel.app/api/pin/?username={LOGIN}&repo={name}&theme=tokyonight&show_owner=false&title_color=fff&text_color=bbb&icon_color=888&bg_color=111111" alt="{name}" width="49%"/></a>'''
-        cards.append(card)
-
-    # Arrange in pairs
-    rows = []
-    for i in range(0, len(cards), 2):
-        pair = cards[i:i+2]
-        rows.append(f'<p align="center">{"  ".join(pair)}</p>')
-
-    return f'''## Featured projects
-
-{"".join(rows)}'''
+        (ASSETS / ("project-%s.svg" % slug)).write_text("\n".join(body) + "\n")
+        cards.append((slug, repo, "project-%s.svg" % slug))
+    return cards
 
 
-def update_readme(activity_svg, tech_stack_md, projects_md):
-    """Replace dynamic sections in README.md."""
+def write_readme(tech_stack, projects):
     content = README.read_text()
 
-    # Replace activity panel alt text (keep the img tag, just update alt)
-    import re
-    content = re.sub(
-        r'(<img src="\./assets/activity\.svg" alt=")[^"]*(" width="100%"/>)',
-        rf'\1GitHub activity: updated {datetime.utcnow().strftime("%Y-%m-%d")}\2',
-        content,
+    tech_block = (
+        "## Tech stack\n\n"
+        '<p align="center"><code>languages ranked by bytes across my public repositories</code></p>\n\n'
+        '<p align="center">\n  <img src="./assets/tech-stack.svg" '
+        'alt="Tech stack by language share" width="100%"/>\n</p>\n'
     )
 
-    # Replace Tech stack section (from "## Tech stack" to next "## ")
-    content = re.sub(
-        r'## Tech stack\n\n.*?(?=\n## |\Z)',
-        tech_stack_md + "\n",
-        content,
-        flags=re.DOTALL,
+    cards = [
+        '  <a href="%s"><img src="./assets/%s" alt="%s" width="49%%"/></a>'
+        % (repo["url"], filename, html.escape(repo["name"]))
+        for _, repo, filename in projects
+    ]
+    rows = []
+    for i in range(0, len(cards), 2):
+        rows.append('<p align="center">\n%s\n</p>\n' % "\n".join(cards[i:i + 2]))
+    project_block = (
+        "## Featured projects\n\n"
+        '<p align="center"><code>most starred and most forked public work</code></p>\n\n'
+        + "".join(rows)
     )
 
-    # Replace Featured projects section
-    content = re.sub(
-        r'## Featured projects\n\n.*?(?=\n## |\Z)',
-        projects_md + "\n",
-        content,
-        flags=re.DOTALL,
-    )
-
+    content = re.sub(r"## Tech stack\n.*?(?=\n## )", tech_block + "\n", content, flags=re.DOTALL)
+    content = re.sub(r"## Featured projects\n.*?(?=\n## )", project_block + "\n", content, flags=re.DOTALL)
     README.write_text(content)
 
 
@@ -301,24 +340,20 @@ def main():
     if not TOKEN:
         raise SystemExit("GH_TOKEN or GITHUB_TOKEN required")
 
-    print("Fetching GitHub data...")
-    user = graphql(QUERY_USER, {"login": LOGIN})
-
-    print("Building activity.svg...")
-    activity = build_activity(user)
+    user = graphql(QUERY, {"login": LOGIN})
+    langs = aggregate_languages(user["repositories"]["nodes"])
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "activity.svg").write_text(activity)
 
-    print("Building tech stack...")
-    tech_stack = build_tech_stack(user)
+    (ASSETS / "activity.svg").write_text(build_activity(user))
+    (ASSETS / "tech-stack.svg").write_text(build_tech_stack(langs))
 
-    print("Building project cards...")
-    projects = build_project_cards(user["repositories"]["nodes"])
+    # Drop stale project cards so renames never leave orphans behind.
+    for old in ASSETS.glob("project-*.svg"):
+        old.unlink()
+    projects = build_project_cards(top_repos(user["repositories"]["nodes"], MAX_PROJECTS))
 
-    print("Updating README.md...")
-    update_readme(activity, tech_stack, projects)
-
-    print("Done.")
+    write_readme(langs, projects)
+    print("synced: %d languages, %d projects" % (len(langs), len(projects)))
 
 
 if __name__ == "__main__":
