@@ -17,8 +17,8 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 
 <p align="center"><code>languages ranked by bytes across my public repositories</code></p>
 
-<p align="center"><img src="https://img.shields.io/badge/JavaScript-28.0%25-111111?style=for-the-badge&logo=javascript&logoColor=ffffff" alt="JavaScript 28.0%"/>  <img src="https://img.shields.io/badge/PHP-20.8%25-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="PHP 20.8%"/>  <img src="https://img.shields.io/badge/Dart-14.9%25-111111?style=for-the-badge&logo=dart&logoColor=ffffff" alt="Dart 14.9%"/>  <img src="https://img.shields.io/badge/Blade-11.9%25-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="Blade 11.9%"/>  <img src="https://img.shields.io/badge/TypeScript-9.5%25-111111?style=for-the-badge&logo=typescript&logoColor=ffffff" alt="TypeScript 9.5%"/></p>
-<p align="center"><img src="https://img.shields.io/badge/Vue-8.7%25-111111?style=for-the-badge&logo=code&logoColor=ffffff" alt="Vue 8.7%"/>  <img src="https://img.shields.io/badge/HTML-3.7%25-111111?style=for-the-badge&logo=html5&logoColor=ffffff" alt="HTML 3.7%"/>  <img src="https://img.shields.io/badge/Java-1.2%25-111111?style=for-the-badge&logo=openjdk&logoColor=ffffff" alt="Java 1.2%"/>  <img src="https://img.shields.io/badge/CSS-0.8%25-111111?style=for-the-badge&logo=css3&logoColor=ffffff" alt="CSS 0.8%"/>  <img src="https://img.shields.io/badge/Python-0.4%25-111111?style=for-the-badge&logo=python&logoColor=ffffff" alt="Python 0.4%"/></p>
+<p align="center"><img src="https://img.shields.io/badge/JavaScript-25.3%25-111111?style=for-the-badge&logo=javascript&logoColor=ffffff" alt="JavaScript 25.3%"/>  <img src="https://img.shields.io/badge/PHP-22.7%25-111111?style=for-the-badge&logo=php&logoColor=ffffff" alt="PHP 22.7%"/>  <img src="https://img.shields.io/badge/Vue-13.5%25-111111?style=for-the-badge&logo=code&logoColor=ffffff" alt="Vue 13.5%"/>  <img src="https://img.shields.io/badge/Dart-13.4%25-111111?style=for-the-badge&logo=dart&logoColor=ffffff" alt="Dart 13.4%"/>  <img src="https://img.shields.io/badge/Blade-10.9%25-111111?style=for-the-badge&logo=laravel&logoColor=ffffff" alt="Blade 10.9%"/></p>
+<p align="center"><img src="https://img.shields.io/badge/TypeScript-8.5%25-111111?style=for-the-badge&logo=typescript&logoColor=ffffff" alt="TypeScript 8.5%"/>  <img src="https://img.shields.io/badge/HTML-3.3%25-111111?style=for-the-badge&logo=html5&logoColor=ffffff" alt="HTML 3.3%"/>  <img src="https://img.shields.io/badge/Java-1.0%25-111111?style=for-the-badge&logo=openjdk&logoColor=ffffff" alt="Java 1.0%"/>  <img src="https://img.shields.io/badge/CSS-0.8%25-111111?style=for-the-badge&logo=css3&logoColor=ffffff" alt="CSS 0.8%"/>  <img src="https://img.shields.io/badge/Python-0.3%25-111111?style=for-the-badge&logo=python&logoColor=ffffff" alt="Python 0.3%"/></p>
 
 
 ## Featured projects
@@ -26,12 +26,12 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 <p align="center"><code>most starred and most forked public work</code></p>
 
 <p align="center">
+  <a href="https://github.com/fadhlanel/our-shop"><img src="./assets/project-our-shop.svg" alt="our-shop" width="49%"/></a>
   <a href="https://github.com/fadhlanel/website-discord-account-management-system"><img src="./assets/project-website-discord-account-management-system.svg" alt="website-discord-account-management-system" width="49%"/></a>
-  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-rest-api-perpustakaan.svg" alt="rest-api-perpustakaan" width="49%"/></a>
 </p>
 <p align="center">
+  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-rest-api-perpustakaan.svg" alt="rest-api-perpustakaan" width="49%"/></a>
   <a href="https://github.com/fadhlanel/aplikasi-perpustakaan-mobile"><img src="./assets/project-aplikasi-perpustakaan-mobile.svg" alt="aplikasi-perpustakaan-mobile" width="49%"/></a>
-  <a href="https://github.com/fadhlanel/arcanis-bot"><img src="./assets/project-arcanis-bot.svg" alt="arcanis-bot" width="49%"/></a>
 </p>
 
 
