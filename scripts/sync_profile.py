@@ -233,65 +233,79 @@ def build_tech_stack(langs):
     return "## Tech stack\n\n<p align=\"center\"><code>languages ranked by bytes across my public repositories</code></p>\n\n" + "\n".join(rows) + "\n"
 
 
-def wrap(text, limit, max_lines=2):
-    """Word-wrap into at most max_lines lines of roughly `limit` glyphs."""
-    words, lines, line = text.split(), [], ""
-    for word in words:
-        candidate = (line + " " + word).strip()
-        if len(candidate) <= limit:
-            line = candidate
-        else:
-            if line:
-                lines.append(line)
-            line = word
-            if len(lines) == max_lines:
-                break
-    if line and len(lines) < max_lines:
-        lines.append(line)
-    if not lines:
-        return [text[:limit]]
-    if len(" ".join(lines)) < len(text):
-        lines[-1] = lines[-1][: limit - 1].rstrip() + "…"
-    return lines
+PROJECT_STYLES = {
+    "unthinkingchess": (
+        "UnThinkingChess", "Chess overlay with real-time move analysis powered by Stockfish.",
+        "#ffb77e", "M4 21h16M6 18c0-5 6-5 6-10L6 12 3 9l6-6V1l5 3q6 2 5 14ZM9 6h.5",
+    ),
+    "our-shop": (
+        "OurShop", "Point of sale with stock tracking, purchase records and receipt scanning.",
+        "#65e3bc", "M3 10v10h18V10M2 8l2-5h16l2 5a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 8ZM9 20v-6h6v6",
+    ),
+    "website-discord-account-management-system": (
+        "GUILD // OPS", "Dashboard for managing Discord account inventory and sales.",
+        "#bbabff", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    ),
+    "rest-api-perpustakaan": (
+        "SIPUSTAKA", "REST API for managing a library catalog and tracking book loans.",
+        "#83c8ff", "M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15",
+    ),
+}
 
 
 def build_project_cards(repos):
-    """One local SVG per featured repo; returns list of (slug, repo, filename)."""
+    import textwrap
+
     cards = []
     for repo in repos:
         slug = re.sub(r"[^a-z0-9]+", "-", repo["name"].lower()).strip("-")
-        primary = repo["primaryLanguage"]["name"] if repo["primaryLanguage"] else "—"
-        name = repo["name"] if len(repo["name"]) <= 30 else repo["name"][:29] + "…"
-        lines = wrap(repo["description"] or "No description yet.", 62)
-        meta = "%s · %s · %s" % (
-            primary.upper(),
-            plural(repo["stargazerCount"], "star"),
-            plural(repo["forkCount"], "fork"),
+        primary = (repo["primaryLanguage"] or {}).get("name", "Code")
+        title, summary, accent, icon = PROJECT_STYLES.get(slug, (
+            repo["name"], repo["description"] or f"Explore this {primary} project on GitHub.",
+            "#a8cbff", "M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18",
+        ))
+        lines = textwrap.wrap(summary, width=44, max_lines=2, placeholder="…")
+        description = "".join(
+            f'<text x="22" y="{86 + i * 19}">{html.escape(line)}</text>'
+            for i, line in enumerate(lines)
         )
-
-        body = [
-            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" role="img" '
-            'aria-label="%s">' % html.escape(repo["name"]),
-            '  <rect width="400" height="120" rx="12" fill="#111111"/>',
-            '  <rect x="0.5" y="0.5" width="399" height="119" rx="12" fill="none" stroke="#2e2e2e"/>',
-            '  <text x="22" y="38" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" '
-            'font-size="15" font-weight="700">%s</text>' % html.escape(name),
-            '  <text x="378" y="38" text-anchor="end" fill="#555555" '
-            'font-family="monospace" font-size="12">-&gt;</text>',
-        ]
-        for index, line in enumerate(lines):
-            body.append(
-                '  <text x="22" y="%d" fill="#9a9a9a" font-family="Arial,Helvetica,sans-serif" '
-                'font-size="11">%s</text>' % (62 + index * 15, html.escape(line))
-            )
-        body.append(
-            '  <text x="22" y="%d" fill="#6f6f6f" font-family="monospace" font-size="10">%s</text>'
-            % (112, html.escape(meta))
-        )
-        body.append("</svg>")
-
-        (ASSETS / ("project-%s.svg" % slug)).write_text("\n".join(body) + "\n")
-        cards.append((slug, repo, "project-%s.svg" % slug))
+        if len(title) > 22:
+            title = title[:21] + "…"
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="{html.escape(repo['name'] + ': ' + summary)}">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="scale(.78 1)">
+      <stop stop-color="{accent}" stop-opacity=".12"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="166" rx="16" fill="#101216"/>
+  <rect x=".5" y=".5" width="419" height="165" rx="15.5" fill="url(#glow)" stroke="#30343b"/>
+  <rect x="22" y="19" width="42" height="42" rx="12" fill="{accent}" fill-opacity=".1" stroke="{accent}" stroke-opacity=".26"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(31 28)" stroke="{accent}" d="{icon}"/>
+    <path stroke="#bbc1cc" d="M382 47l14-14m-13 0h13v13"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="78" y="47" fill="#f8f9fc" font-size="21" font-weight="700">{html.escape(title)}</text>
+    <g fill="#c1c7d0" font-size="14">{description}</g>
+    <path d="M22 121h376" stroke="#2b3038"/>
+    <circle cx="27" cy="144" r="4.5" fill="{accent}"/>
+    <text x="40" y="148" font-size="13" font-weight="bold" fill="{accent}">{html.escape(primary)}</text>
+    <g fill="none" stroke="#a6afbd" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M300 136l2.5 5 5.5.8-4 4 .9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-4 5.5-.8Z"/>
+      <path d="M356 141v2l5 3 5-3v-2m-5 5v2"/>
+      <circle cx="356" cy="139" r="2"/><circle cx="366" cy="139" r="2"/><circle cx="361" cy="150" r="2"/>
+    </g>
+    <g fill="#c1c7d0" font-size="13">
+      <text x="315" y="148">{repo['stargazerCount']}</text>
+      <text x="375" y="148">{repo['forkCount']}</text>
+    </g>
+  </g>
+</svg>
+"""
+        filename = f"project-{slug}.svg"
+        (ASSETS / filename).write_text(svg)
+        cards.append((slug, repo, filename))
     return cards
 
 
