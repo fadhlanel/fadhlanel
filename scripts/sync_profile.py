@@ -236,19 +236,19 @@ def build_tech_stack(langs):
 PROJECT_STYLES = {
     "unthinkingchess": (
         "UnThinkingChess", "Chess overlay with real-time move analysis powered by Stockfish.",
-        "#ffb77e", "M4 21h16M6 18c0-5 6-5 6-10L6 12 3 9l6-6V1l5 3q6 2 5 14ZM9 6h.5",
+        "M4 21h16M6 18c0-5 6-5 6-10L6 12 3 9l6-6V1l5 3q6 2 5 14ZM9 6h.5",
     ),
     "our-shop": (
         "OurShop", "Point of sale with stock tracking, purchase records and receipt scanning.",
-        "#65e3bc", "M3 10v10h18V10M2 8l2-5h16l2 5a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 8ZM9 20v-6h6v6",
+        "M3 10v10h18V10M2 8l2-5h16l2 5a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 8ZM9 20v-6h6v6",
     ),
     "website-discord-account-management-system": (
         "GUILD // OPS", "Dashboard for managing Discord account inventory and sales.",
-        "#bbabff", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+        "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
     ),
     "rest-api-perpustakaan": (
         "SIPUSTAKA", "REST API for managing a library catalog and tracking book loans.",
-        "#83c8ff", "M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15",
+        "M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15",
     ),
 }
 
@@ -260,9 +260,9 @@ def build_project_cards(repos):
     for repo in repos:
         slug = re.sub(r"[^a-z0-9]+", "-", repo["name"].lower()).strip("-")
         primary = (repo["primaryLanguage"] or {}).get("name", "Code")
-        title, summary, accent, icon = PROJECT_STYLES.get(slug, (
+        title, summary, icon = PROJECT_STYLES.get(slug, (
             repo["name"], repo["description"] or f"Explore this {primary} project on GitHub.",
-            "#a8cbff", "M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18",
+            "M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18",
         ))
         lines = textwrap.wrap(summary, width=44, max_lines=2, placeholder="…")
         description = "".join(
@@ -272,38 +272,32 @@ def build_project_cards(repos):
         if len(title) > 22:
             title = title[:21] + "…"
         svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="{html.escape(repo['name'] + ': ' + summary)}">
-  <defs>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="scale(.78 1)">
-      <stop stop-color="{accent}" stop-opacity=".12"/>
-      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="420" height="166" rx="16" fill="#101216"/>
-  <rect x=".5" y=".5" width="419" height="165" rx="15.5" fill="url(#glow)" stroke="#30343b"/>
-  <rect x="22" y="19" width="42" height="42" rx="12" fill="{accent}" fill-opacity=".1" stroke="{accent}" stroke-opacity=".26"/>
+  <rect width="420" height="166" rx="16" fill="#101010"/>
+  <rect x=".5" y=".5" width="419" height="165" rx="15.5" fill="none" stroke="#383838"/>
+  <rect x="22" y="19" width="42" height="42" rx="12" fill="#ffffff"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate(31 28)" stroke="{accent}" d="{icon}"/>
-    <path stroke="#bbc1cc" d="M382 47l14-14m-13 0h13v13"/>
+    <path transform="translate(31 28)" stroke="#111111" d="{icon}"/>
+    <path stroke="#dedede" d="M382 47l14-14m-13 0h13v13"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="78" y="47" fill="#f8f9fc" font-size="21" font-weight="700">{html.escape(title)}</text>
-    <g fill="#c1c7d0" font-size="14">{description}</g>
-    <path d="M22 121h376" stroke="#2b3038"/>
-    <circle cx="27" cy="144" r="4.5" fill="{accent}"/>
-    <text x="40" y="148" font-size="13" font-weight="bold" fill="{accent}">{html.escape(primary)}</text>
-    <g fill="none" stroke="#a6afbd" stroke-width="1.5" stroke-linejoin="round">
+    <text x="78" y="47" fill="#ffffff" font-size="21" font-weight="700">{html.escape(title)}</text>
+    <g fill="#cccccc" font-size="14">{description}</g>
+    <path d="M22 121h376" stroke="#333333"/>
+    <circle cx="27" cy="144" r="4.5" fill="#ffffff"/>
+    <text x="40" y="148" font-size="13" font-weight="bold" fill="#ffffff">{html.escape(primary)}</text>
+    <g fill="none" stroke="#bbbbbb" stroke-width="1.5" stroke-linejoin="round">
       <path d="M300 136l2.5 5 5.5.8-4 4 .9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-4 5.5-.8Z"/>
       <path d="M356 141v2l5 3 5-3v-2m-5 5v2"/>
       <circle cx="356" cy="139" r="2"/><circle cx="366" cy="139" r="2"/><circle cx="361" cy="150" r="2"/>
     </g>
-    <g fill="#c1c7d0" font-size="13">
+    <g fill="#cccccc" font-size="13">
       <text x="315" y="148">{repo['stargazerCount']}</text>
       <text x="375" y="148">{repo['forkCount']}</text>
     </g>
   </g>
 </svg>
 """
-        filename = f"project-{slug}.svg"
+        filename = f"project-{slug}-mono.svg"
         (ASSETS / filename).write_text(svg)
         cards.append((slug, repo, filename))
     return cards
