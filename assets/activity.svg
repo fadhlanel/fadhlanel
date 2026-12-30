@@ -23,18 +23,18 @@
   <line x1="34" y1="266" x2="826" y2="266" stroke="#333333"/>
   <text x="34" y="296" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700">LANGUAGES ACROSS REPOSITORIES</text>
   <rect x="34" y="312" width="792" height="10" rx="5" fill="#333333"/>
-  <rect x="34" y="312" width="185" height="10" fill="#ffffff"/>
-  <rect x="219" y="312" width="168" height="10" fill="#c8c8c8"/>
-  <rect x="386" y="312" width="103" height="10" fill="#a0a0a0"/>
-  <rect x="489" y="312" width="94" height="10" fill="#787878"/>
-  <rect x="583" y="312" width="77" height="10" fill="#545454"/>
+  <rect x="34" y="312" width="184" height="10" fill="#ffffff"/>
+  <rect x="218" y="312" width="167" height="10" fill="#c8c8c8"/>
+  <rect x="385" y="312" width="102" height="10" fill="#a0a0a0"/>
+  <rect x="487" y="312" width="94" height="10" fill="#787878"/>
+  <rect x="581" y="312" width="76" height="10" fill="#545454"/>
   <g font-family="Arial,Helvetica,sans-serif" font-size="11">
     <text x="34" y="346" fill="#ffffff">JavaScript 23.3%</text>
-    <text x="152" y="346" fill="#c8c8c8">PHP 21.2%</text>
+    <text x="152" y="346" fill="#c8c8c8">PHP 21.1%</text>
     <text x="270" y="346" fill="#a0a0a0">Vue 12.9%</text>
-    <text x="388" y="346" fill="#787878">Dart 11.9%</text>
+    <text x="388" y="346" fill="#787878">Dart 11.8%</text>
     <text x="506" y="346" fill="#545454">Blade 9.7%</text>
-    <text x="34" y="372" fill="#666666">TypeScript 7.5% · Rust 6.5% · HTML 4.8% · Java 0.9% · CSS 0.7% · Python 0.3% · GLSL 0.1% · Dockerfile 0.0% · Shell 0.0% · Nix 0.0% · Kotlin 0.0%</text>
+    <text x="34" y="372" fill="#666666">TypeScript 7.5% · Rust 6.8% · HTML 4.9% · Java 0.9% · CSS 0.7% · Python 0.3% · GLSL 0.1% · Dockerfile 0.0% · Shell 0.0% · Nix 0.0% · Kotlin 0.0%</text>
   </g>
-  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/fadhlanel · 2026-12-30 14:19 UTC</text>
+  <text x="34" y="406" fill="#555555" font-family="monospace" font-size="10">generated from github.com/fadhlanel · 2026-12-30 23:36 UTC</text>
 </svg>
