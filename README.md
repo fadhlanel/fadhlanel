@@ -26,12 +26,12 @@ I care about software that stays useful: clean APIs, consistent data, and interf
 <p align="center"><code>most starred and most forked public work</code></p>
 
 <p align="center">
-  <a href="https://github.com/fadhlanel/UnThinkingChess"><img src="./assets/project-unthinkingchess.svg" alt="UnThinkingChess" width="49%"/></a>
-  <a href="https://github.com/fadhlanel/our-shop"><img src="./assets/project-our-shop.svg" alt="our-shop" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/UnThinkingChess"><img src="./assets/project-unthinkingchess-mono.svg" alt="UnThinkingChess" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/our-shop"><img src="./assets/project-our-shop-mono.svg" alt="our-shop" width="49%"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/fadhlanel/website-discord-account-management-system"><img src="./assets/project-website-discord-account-management-system.svg" alt="website-discord-account-management-system" width="49%"/></a>
-  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-rest-api-perpustakaan.svg" alt="rest-api-perpustakaan" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/website-discord-account-management-system"><img src="./assets/project-website-discord-account-management-system-mono.svg" alt="website-discord-account-management-system" width="49%"/></a>
+  <a href="https://github.com/fadhlanel/rest-api-perpustakaan"><img src="./assets/project-rest-api-perpustakaan-mono.svg" alt="rest-api-perpustakaan" width="49%"/></a>
 </p>
 
 

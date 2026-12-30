@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="UnThinkingChess: Chess overlay with real-time move analysis powered by Stockfish.">
+  <rect width="420" height="166" rx="16" fill="#101010"/>
+  <rect x=".5" y=".5" width="419" height="165" rx="15.5" fill="none" stroke="#383838"/>
+  <rect x="22" y="19" width="42" height="42" rx="12" fill="#ffffff"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(31 28)" stroke="#111111" d="M4 21h16M6 18c0-5 6-5 6-10L6 12 3 9l6-6V1l5 3q6 2 5 14ZM9 6h.5"/>
+    <path stroke="#dedede" d="M382 47l14-14m-13 0h13v13"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="78" y="47" fill="#ffffff" font-size="21" font-weight="700">UnThinkingChess</text>
+    <g fill="#cccccc" font-size="14"><text x="22" y="86">Chess overlay with real-time move analysis</text><text x="22" y="105">powered by Stockfish.</text></g>
+    <path d="M22 121h376" stroke="#333333"/>
+    <circle cx="27" cy="144" r="4.5" fill="#ffffff"/>
+    <text x="40" y="148" font-size="13" font-weight="bold" fill="#ffffff">Rust</text>
+    <g fill="none" stroke="#bbbbbb" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M300 136l2.5 5 5.5.8-4 4 .9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-4 5.5-.8Z"/>
+      <path d="M356 141v2l5 3 5-3v-2m-5 5v2"/>
+      <circle cx="356" cy="139" r="2"/><circle cx="366" cy="139" r="2"/><circle cx="361" cy="150" r="2"/>
+    </g>
+    <g fill="#cccccc" font-size="13">
+      <text x="315" y="148">0</text>
+      <text x="375" y="148">0</text>
+    </g>
+  </g>
+</svg>
